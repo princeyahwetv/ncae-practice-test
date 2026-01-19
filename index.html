@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NCAE Practice Test - National Career Assessment Examination</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+    .question-card {
+      animation: slideIn 0.4s ease-out;
+    }
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .progress-fill {
+      transition: width 0.5s ease-out;
+    }
+    .option-btn {
+      transition: all 0.2s ease;
+    }
+    .option-btn:hover:not(.selected):not(.correct):not(.incorrect) {
+      transform: translateX(8px);
+      border-color: #10b981;
+    }
+    .result-card {
+      animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    .category-tag {
+      animation: fadeIn 0.3s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .pulse-animation {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: .5;
+      }
+    }
+    .timer-warning {
+      animation: timerPulse 1s ease-in-out infinite;
+    }
+    @keyframes timerPulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+</head>
+<body class="h-full">
+  <div id="app-wrapper" class="h-full w-full overflow-auto bg-gray-50">
+    
+    <!-- Login Screen -->
+    <div id="login-screen" class="min-h-full flex flex-col items-center justify-center p-4 relative">
+      
+      <!-- DepEd Header -->
+      <div class="w-full max-w-5xl bg-white shadow-md flex items-center p-4 mb-6 relative overflow-hidden rounded-t-lg border-b-4 border-blue-600">
+         <div class="flex items-center gap-4 z-10">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Department_of_Education_%28Philippines%29.svg" class="h-14 w-14 md:h-16 md:w-16" alt="DepEd Logo">
+            <div>
+               <h1 class="text-xs md:text-sm font-bold text-gray-600 tracking-widest uppercase">Department of Education</h1>
+               <h2 class="text-lg md:text-2xl font-bold text-gray-800 uppercase tracking-wide">Learning Management System</h2>
+            </div>
+         </div>
+         <div class="absolute top-0 right-0 h-full w-24 bg-blue-900 transform skew-x-12 origin-top-right"></div>
+      </div>
+
+      <!-- Main Login Card -->
+      <div class="w-full max-w-5xl bg-white shadow-2xl rounded-lg overflow-hidden flex flex-col md:flex-row relative z-10">
+        
+        <!-- Left Side: Blue Panel -->
+        <div class="w-full md:w-1/2 bg-blue-600 p-8 md:p-12 text-white flex flex-col justify-center relative overflow-hidden">
+           <div class="relative z-10">
+             <h2 class="text-3xl font-bold mb-6">DepEd LMS - Region VII Cebu Province</h2>
+             
+             <div class="flex items-center gap-2 mb-8 text-blue-100 text-sm">
+               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+               <span>Cookies must be enabled in your browser</span>
+               <span class="cursor-pointer border rounded-full w-4 h-4 flex items-center justify-center text-xs ml-1" title="Help">?</span>
+             </div>
+
+             <p class="text-xl font-semibold mb-4">Log in using your account on:</p>
+             
+             <div class="space-y-3">
+               <button type="button" class="w-full bg-white text-gray-700 py-3 px-4 rounded shadow hover:bg-gray-50 flex items-center gap-3 font-medium transition-colors">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="#EA4335" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.8 0-8.6-3.893-8.6-8.72s3.8-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .533 5.333.533 12S5.867 24 12.48 24c3.44 0 6.013-1.147 8.027-3.24 2.053-2.067 2.613-5.333 2.613-7.467 0-.52-.053-1.04-.147-1.547h-10.507z"/></svg>
+                  Sign In using DepEd Google Account
+               </button>
+               <button type="button" class="w-full bg-white text-gray-700 py-3 px-4 rounded shadow hover:bg-gray-50 flex items-center gap-3 font-medium transition-colors">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="#F25022" d="M1 1h10v10H1z"/><path fill="#7FBA00" d="M13 1h10v10H13z"/><path fill="#00A4EF" d="M1 13h10v10H1z"/><path fill="#FFB900" d="M13 13h10v10H13z"/></svg>
+                  Sign In using DepEd Microsoft Account
+               </button>
+             </div>
+           </div>
+        </div>
+
+        <!-- Right Side: Login Form -->
+        <div class="w-full md:w-1/2 bg-white p-8 md:p-12">
+          <h3 class="text-xl text-gray-600 mb-6">Already have an account?</h3>
+          
+          <form id="login-form" class="space-y-6">
+            <div class="space-y-4">
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <svg class="w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" /></svg>
+                </div>
+                <input type="text" id="username" placeholder="Username" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-colors" required>
+              </div>
+              
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <svg class="w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" /></svg>
+                </div>
+                <input type="password" id="password" placeholder="Password" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-colors" required>
+              </div>
+            </div>
+
+            <div id="login-error" class="hidden text-red-600 text-sm flex items-center gap-2 bg-red-50 p-2 rounded">
+              <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              <span>Invalid username or password.</span>
+            </div>
+
+            <div class="flex items-center">
+               <input type="checkbox" id="remember" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+               <label for="remember" class="ml-2 text-sm text-gray-600">Remember username</label>
+            </div>
+
+            <button type="submit" id="login-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded transition-colors shadow-md">
+               Log in
+            </button>
+
+            <div class="text-right pt-2">
+               <a href="#" class="text-blue-600 hover:text-blue-800 text-sm font-medium">Forgotten your username or password?</a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <footer class="mt-8 text-gray-500 text-xs font-medium text-center">
+        <p>NCAE Practice Test developed by</p>
+        <p class="font-semibold text-gray-700">Joel P. Rodriguez, LPT, MAVED</p>
+      </footer>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboard-screen" class="min-h-full flex items-center justify-center p-6 hidden">
+      <div class="max-w-4xl w-full bg-white/95 backdrop-blur-lg rounded-3xl p-8 md:p-10 shadow-2xl border border-white/40">
+        <div class="text-center mb-10">
+          <div class="inline-flex items-center justify-center w-20 h-20 rounded-full mb-4 border-4 border-white shadow-xl" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);">
+             <svg class="w-10 h-10 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 3L1 9L5 11.18V17.18L12 21L19 17.18V11.18L21 10.09V17H23V9L12 3ZM18.82 9L12 12.72L5.18 9L12 5.28L18.82 9ZM17 15.99L12 18.72L7 15.99V12.27L12 15L17 12.27V15.99Z" /></svg>
+          </div>
+          <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-2">Computer-Based National Career Assessment Examination</h1>
+          <p class="text-gray-600 font-medium">(NCAE)</p>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Part I -->
+          <div class="border-b border-gray-200 pb-6">
+            <h2 class="text-xl font-bold text-emerald-800 mb-4">Part I: General Information</h2>
+            <button id="btn-gen-info" class="flex items-center gap-4 w-full p-4 rounded-xl hover:bg-emerald-50 transition-colors group border border-transparent hover:border-emerald-200 text-left bg-white shadow-sm">
+               <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
+                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+               </div>
+               <div>
+                 <span class="text-lg font-semibold text-gray-700 group-hover:text-emerald-700">General Information</span>
+                 <p class="text-sm text-gray-500">Click to view examinee details</p>
+               </div>
+               <div class="ml-auto">
+                 <span id="status-gen-info" class="px-3 py-1 rounded-full text-xs font-bold bg-gray-100 text-gray-500">Pending</span>
+               </div>
+            </button>
+          </div>
+
+          <!-- Part II -->
+          <div class="border-b border-gray-200 pb-6">
+            <h2 class="text-xl font-bold text-emerald-800 mb-4">Part II: Examinee’s Descriptive Questionnaire (EDQ)</h2>
+            <div id="edq-locked" class="p-4 bg-gray-50 rounded-xl border border-gray-200 flex items-start gap-3 text-gray-500">
+               <svg class="w-6 h-6 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+               <span class="italic text-sm md:text-base">Restricted: Not available unless the activity <strong>General Information</strong> is marked complete.</span>
+            </div>
+            <button id="btn-edq" class="hidden w-full p-4 bg-white rounded-xl shadow-sm hover:shadow-md border border-gray-200 transition-all flex items-center justify-between group">
+              <div class="flex items-center gap-4">
+                <div class="p-3 bg-purple-100 text-purple-600 rounded-lg group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                </div>
+                <div class="text-left">
+                  <h3 class="font-bold text-gray-800 group-hover:text-purple-600 transition-colors">Examinee’s Descriptive Questionnaire</h3>
+                  <p class="text-sm text-gray-500">Answer questions about yourself and your background.</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                 <span id="status-edq" class="px-3 py-1 rounded-full text-xs font-bold bg-gray-100 text-gray-500">Pending</span>
+                 <svg class="w-5 h-5 text-gray-400 group-hover:text-purple-600 transition-colors" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+              </div>
+            </button>
+          </div>
+
+          <!-- Part III -->
+          <div>
+            <h2 class="text-xl font-bold text-emerald-800 mb-4">Part III: General Scholastic Aptitude (GSA)</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              
+              <!-- Abstract Reasoning -->
+              <button onclick="selectCategory('abstract')" class="p-4 bg-white rounded-xl shadow-sm hover:shadow-md border border-gray-200 transition-all flex items-center gap-4 group text-left">
+                <div class="p-3 bg-blue-100 text-blue-600 rounded-lg group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-gray-800 group-hover:text-blue-600 transition-colors">Abstract Reasoning</h3>
+                  <p class="text-xs text-gray-500">10 Items • 10 Mins</p>
+                </div>
+              </button>
+
+              <!-- Logical Reasoning -->
+              <button onclick="selectCategory('logical')" class="p-4 bg-white rounded-xl shadow-sm hover:shadow-md border border-gray-200 transition-all flex items-center gap-4 group text-left">
+                <div class="p-3 bg-red-100 text-red-600 rounded-lg group-hover:bg-red-600 group-hover:text-white transition-colors">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-gray-800 group-hover:text-red-600 transition-colors">Logical Reasoning</h3>
+                  <p class="text-xs text-gray-500">10 Items • 10 Mins</p>
+                </div>
+              </button>
+
+              <!-- Mechanical Reasoning -->
+              <button onclick="selectCategory('mechanical')" class="p-4 bg-white rounded-xl shadow-sm hover:shadow-md border border-gray-200 transition-all flex items-center gap-4 group text-left">
+                <div class="p-3 bg-slate-100 text-slate-600 rounded-lg group-hover:bg-slate-600 group-hover:text-white transition-colors">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-gray-800 group-hover:text-slate-600 transition-colors">Mechanical Reasoning</h3>
+                  <p class="text-xs text-gray-500">10 Items • 10 Mins</p>
+                </div>
+              </button>
+
+              <!-- Numerical Reasoning -->
+              <button onclick="selectCategory('numerical')" class="p-4 bg-white rounded-xl shadow-sm hover:shadow-md border border-gray-200 transition-all flex items-center gap-4 group text-left">
+                <div class="p-3 bg-green-100 text-green-600 rounded-lg group-hover:bg-green-600 group-hover:text-white transition-colors">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14" /></svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-gray-800 group-hover:text-green-600 transition-colors">Numerical Reasoning</h3>
+                  <p class="text-xs text-gray-500">10 Items • 10 Mins</p>
+                </div>
+              </button>
+
+              <!-- Spatial Reasoning -->
+              <button onclick="selectCategory('spatial')" class="p-4 bg-white rounded-xl shadow-sm hover:shadow-md border border-gray-200 transition-all flex items-center gap-4 group text-left">
+                <div class="p-3 bg-indigo-100 text-indigo-600 rounded-lg group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-gray-800 group-hover:text-indigo-600 transition-colors">Spatial Reasoning</h3>
+                  <p class="text-xs text-gray-500">10 Items • 10 Mins</p>
+                </div>
+              </button>
+
+              <!-- Verbal Reasoning -->
+              <button onclick="selectCategory('verbal')" class="p-4 bg-white rounded-xl shadow-sm hover:shadow-md border border-gray-200 transition-all flex items-center gap-4 group text-left">
+                <div class="p-3 bg-orange-100 text-orange-600 rounded-lg group-hover:bg-orange-600 group-hover:text-white transition-colors">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-gray-800 group-hover:text-orange-600 transition-colors">Verbal Reasoning</h3>
+                  <p class="text-xs text-gray-500">English & Filipino</p>
+                </div>
+              </button>
+
+              <!-- PARE -->
+              <button onclick="selectCategory('pare')" class="p-4 bg-white rounded-xl shadow-sm hover:shadow-md border border-gray-200 transition-all flex items-center gap-4 group text-left">
+                <div class="p-3 bg-pink-100 text-pink-600 rounded-lg group-hover:bg-pink-600 group-hover:text-white transition-colors">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-gray-800 group-hover:text-pink-600 transition-colors">PARE</h3>
+                  <p class="text-xs text-gray-500">Perceptual Accuracy</p>
+                </div>
+              </button>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- General Information Screen -->
+    <div id="gen-info-screen" class="min-h-full flex items-center justify-center p-6 hidden">
+      <div class="max-w-2xl w-full bg-white/95 backdrop-blur-lg rounded-3xl p-8 md:p-10 shadow-2xl border border-white/40">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-4">General Information</h2>
+        
+        <form id="gen-info-form" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label for="last-name" class="block text-sm font-semibold text-gray-700 mb-1">Last Name</label>
+              <input type="text" id="last-name" class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 focus:border-emerald-500 focus:outline-none transition-colors text-gray-800" placeholder="Enter Last Name" required>
+            </div>
+            <div>
+              <label for="first-name" class="block text-sm font-semibold text-gray-700 mb-1">First Name</label>
+              <input type="text" id="first-name" class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 focus:border-emerald-500 focus:outline-none transition-colors text-gray-800" placeholder="Enter First Name" required>
+            </div>
+            <div>
+              <label for="middle-initial" class="block text-sm font-semibold text-gray-700 mb-1">Middle Initial</label>
+              <input type="text" id="middle-initial" class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 focus:border-emerald-500 focus:outline-none transition-colors text-gray-800" placeholder="M.I." maxlength="2">
+            </div>
+            <div>
+              <label for="lrn" class="block text-sm font-semibold text-gray-700 mb-1">Learner Reference Number (LRN)</label>
+              <input type="text" id="lrn" class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 focus:border-emerald-500 focus:outline-none transition-colors text-gray-800" placeholder="12-digit LRN" required pattern="\d{12}" title="Please enter a valid 12-digit LRN">
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Birth Date</h3>
+            <div class="grid grid-cols-3 gap-4">
+              <div>
+                <label for="bday-month" class="block text-xs font-semibold text-gray-600 mb-1">Month</label>
+                <select id="bday-month" class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 focus:border-emerald-500 focus:outline-none transition-colors text-gray-800" required>
+                  <option value="" disabled selected>Select Month</option>
+                  <option value="1">January</option>
+                  <option value="2">February</option>
+                  <option value="3">March</option>
+                  <option value="4">April</option>
+                  <option value="5">May</option>
+                  <option value="6">June</option>
+                  <option value="7">July</option>
+                  <option value="8">August</option>
+                  <option value="9">September</option>
+                  <option value="10">October</option>
+                  <option value="11">November</option>
+                  <option value="12">December</option>
+                </select>
+              </div>
+              <div>
+                <label for="bday-day" class="block text-xs font-semibold text-gray-600 mb-1">Day</label>
+                <select id="bday-day" class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 focus:border-emerald-500 focus:outline-none transition-colors text-gray-800" required>
+                  <option value="" disabled selected>Select Day</option>
+                  <!-- Days will be populated by JS or just simple 1-31 -->
+                  <script>
+                    for(let i=1; i<=31; i++) {
+                      document.write(`<option value="${i}">${i}</option>`);
+                    }
+                  </script>
+                </select>
+              </div>
+              <div>
+                <label for="bday-year" class="block text-xs font-semibold text-gray-600 mb-1">Year</label>
+                <input type="number" id="bday-year" placeholder="YYYY" min="1990" max="2015" class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 focus:border-emerald-500 focus:outline-none transition-colors text-gray-800" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Second Quarter Grades</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div>
+                <label for="grade-english" class="block text-xs font-semibold text-gray-600 mb-1">English</label>
+                <input type="number" id="grade-english" class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 focus:border-emerald-500 focus:outline-none transition-colors text-gray-800" placeholder="Grade" min="60" max="100" required>
+              </div>
+              <div>
+                <label for="grade-math" class="block text-xs font-semibold text-gray-600 mb-1">Math</label>
+                <input type="number" id="grade-math" class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 focus:border-emerald-500 focus:outline-none transition-colors text-gray-800" placeholder="Grade" min="60" max="100" required>
+              </div>
+              <div>
+                <label for="grade-science" class="block text-xs font-semibold text-gray-600 mb-1">Science</label>
+                <input type="number" id="grade-science" class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 focus:border-emerald-500 focus:outline-none transition-colors text-gray-800" placeholder="Grade" min="60" max="100" required>
+              </div>
+              <div>
+                <label for="grade-filipino" class="block text-xs font-semibold text-gray-600 mb-1">Filipino</label>
+                <input type="number" id="grade-filipino" class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 focus:border-emerald-500 focus:outline-none transition-colors text-gray-800" placeholder="Grade" min="60" max="100" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-3 pt-4">
+             <button type="button" id="back-to-dashboard" class="px-6 py-3 rounded-xl font-semibold text-gray-600 hover:bg-gray-100 transition-colors">
+               Cancel
+             </button>
+             <button type="submit" class="px-8 py-3 rounded-xl font-bold text-white shadow-lg transition-all hover:scale-105" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);">
+               Submit
+             </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- EDQ Screen -->
+    <div id="edq-screen" class="hidden fixed inset-0 z-50 w-full h-full bg-white animate-fade-in overflow-y-auto p-4 md:p-8">
+      <div class="max-w-5xl mx-auto">
+      <div class="mb-6 pb-6 border-b border-gray-100">
+        <h2 class="text-3xl font-bold text-gray-800">Part II: Examinee’s Descriptive Questionnaire (EDQ)</h2>
+        <p class="text-gray-500 mt-2">Please answer the following questions truthfully.</p>
+      </div>
+
+      <form id="edq-form" class="space-y-8">
+        <!-- Sex -->
+        <div>
+          <label class="block text-lg font-bold text-gray-800 mb-3">Sex</label>
+          <div class="flex gap-6">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="sex" value="Male" class="w-5 h-5 text-purple-600 focus:ring-purple-500" required>
+              <span class="text-gray-700">Male</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="sex" value="Female" class="w-5 h-5 text-purple-600 focus:ring-purple-500" required>
+              <span class="text-gray-700">Female</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Age -->
+        <div>
+          <label for="edq-age" class="block text-lg font-bold text-gray-800 mb-3">Age</label>
+          <div class="flex items-center gap-2">
+            <input type="number" id="edq-age" name="age" class="w-24 px-4 py-2 border-b-2 border-gray-300 focus:border-purple-600 outline-none text-center font-bold text-lg" required>
+            <span class="text-gray-700">years old</span>
+          </div>
+        </div>
+
+        <!-- Type of School -->
+        <div>
+          <label class="block text-lg font-bold text-gray-800 mb-3">Type of School Currently Attending</label>
+          <div class="flex gap-6">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="school_type" value="Public" class="w-5 h-5 text-purple-600 focus:ring-purple-500" required>
+              <span class="text-gray-700">Public</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="school_type" value="Private" class="w-5 h-5 text-purple-600 focus:ring-purple-500" required>
+              <span class="text-gray-700">Private</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Location of School -->
+        <div>
+          <label class="block text-lg font-bold text-gray-800 mb-3">Location of School</label>
+          <div class="flex gap-6">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="school_location" value="Urban" class="w-5 h-5 text-purple-600 focus:ring-purple-500" required>
+              <span class="text-gray-700">Urban</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="school_location" value="Rural" class="w-5 h-5 text-purple-600 focus:ring-purple-500" required>
+              <span class="text-gray-700">Rural</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Highest Educational Attainment of Father -->
+        <div>
+          <label class="block text-lg font-bold text-gray-800 mb-3">Highest Educational Attainment of Father/Guardian</label>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="edu_father" value="Elementary" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">Elementary Graduate</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="edu_father" value="HighSchool" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">High School Graduate</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="edu_father" value="College" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">College Graduate</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="edu_father" value="PostGrad" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">Post-Graduate</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="edu_father" value="NA" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">Not Applicable</span></label>
+          </div>
+        </div>
+
+        <!-- Highest Educational Attainment of Mother -->
+        <div>
+          <label class="block text-lg font-bold text-gray-800 mb-3">Highest Educational Attainment of Mother/Guardian</label>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="edu_mother" value="Elementary" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">Elementary Graduate</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="edu_mother" value="HighSchool" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">High School Graduate</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="edu_mother" value="College" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">College Graduate</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="edu_mother" value="PostGrad" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">Post-Graduate</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="edu_mother" value="NA" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">Not Applicable</span></label>
+          </div>
+        </div>
+
+        <!-- Present Occupation of Father -->
+        <div>
+          <label class="block text-lg font-bold text-gray-800 mb-3">Present Occupation of Father/Guardian</label>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="occ_father" value="Professional" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">Professional/Technical</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="occ_father" value="Skilled" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">Skilled Worker</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="occ_father" value="Farmer" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">Farmer/Fisher</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="occ_father" value="Business" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">Business Owner</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="occ_father" value="Unemployed" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">Unemployed</span></label>
+          </div>
+        </div>
+
+        <!-- Present Occupation of Mother -->
+        <div>
+          <label class="block text-lg font-bold text-gray-800 mb-3">Present Occupation of Mother/Guardian</label>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="occ_mother" value="Professional" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">Professional/Technical</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="occ_mother" value="Skilled" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">Skilled Worker</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="occ_mother" value="Farmer" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">Farmer/Fisher</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="occ_mother" value="Business" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">Business Owner</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="occ_mother" value="Unemployed" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">Unemployed</span></label>
+          </div>
+        </div>
+
+        <!-- Plan after SHS -->
+        <div>
+          <label class="block text-lg font-bold text-gray-800 mb-3">What do you plan to do after Senior High School?</label>
+          <div class="space-y-2">
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="plan" value="College" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">Proceed to College</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="plan" value="TechVoc" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">Enroll in Technical-Vocational Course</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="plan" value="Work" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">Work Immediately</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="plan" value="Undecided" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">Undecided</span></label>
+          </div>
+        </div>
+
+        <!-- Field of Interest -->
+        <div>
+          <label class="block text-lg font-bold text-gray-800 mb-3">Which field are you most interested in pursuing?</label>
+          <div class="space-y-2">
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="interest" value="SciTech" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">Science and Technology</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="interest" value="Business" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">Business and Entrepreneurship</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="interest" value="Arts" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">Arts and Humanities</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="interest" value="Agri" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">Agriculture and Fisheries</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="interest" value="Education" class="w-5 h-5 text-purple-600" required><span class="text-gray-700">Education and Social Services</span></label>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-4 border-t border-gray-200">
+           <button type="button" id="edq-back" class="px-6 py-3 rounded-xl font-semibold text-gray-600 hover:bg-gray-100 transition-colors">
+             Cancel
+           </button>
+           <button type="submit" class="px-8 py-3 rounded-xl font-bold text-white shadow-lg transition-all hover:scale-105" style="background: linear-gradient(135deg, #a855f7, #9333ea);">
+             Submit
+           </button>
+        </div>
+      </form>
+      </div>
+    </div>
+    <div id="start-screen" class="min-h-full flex items-center justify-center p-6 hidden">
+      <div class="max-w-4xl w-full text-center">
+        <div class="mb-8">
+          <div class="inline-flex items-center justify-center w-28 h-28 rounded-full mb-6 border-4 border-white shadow-2xl" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);">
+            <svg class="w-16 h-16 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 3L1 9L5 11.18V17.18L12 21L19 17.18V11.18L21 10.09V17H23V9L12 3ZM18.82 9L12 12.72L5.18 9L12 5.28L18.82 9ZM17 15.99L12 18.72L7 15.99V12.27L12 15L17 12.27V15.99Z" /></svg>
+          </div>
+          <h1 id="main-title" class="text-5xl md:text-6xl font-bold text-white mb-4 drop-shadow-lg">NCAE Practice Test</h1>
+          <p id="subtitle" class="text-xl text-emerald-100 mb-8">National Career Assessment Examination</p>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-white hover:bg-white/20 transition-all cursor-default border border-white/20">
+            <div class="text-3xl font-bold mb-1" id="start-questions-count">10</div>
+            <div class="text-sm opacity-80">Questions</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-white hover:bg-white/20 transition-all cursor-default border border-white/20">
+            <div class="text-3xl font-bold mb-1" id="start-duration">10m</div>
+            <div class="text-sm opacity-80">Duration</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-white hover:bg-white/20 transition-all cursor-default border border-white/20">
+            <div class="text-3xl font-bold mb-1">4</div>
+            <div class="text-sm opacity-80">Areas</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-white hover:bg-white/20 transition-all cursor-default border border-white/20">
+            <div class="text-3xl font-bold mb-1">75%</div>
+            <div class="text-sm opacity-80">Passing</div>
+          </div>
+        </div>
+
+        <button id="start-btn" class="px-12 py-5 rounded-full font-bold text-white text-xl transition-all hover:scale-105 shadow-2xl hover:shadow-orange-500/50 flex items-center gap-3 mx-auto" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);">
+          <span>Start Examination</span>
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quiz-screen" class="min-h-full flex flex-col p-4 md:p-6 hidden">
+      <!-- Header -->
+      <div class="bg-white/95 backdrop-blur-lg rounded-2xl p-4 shadow-lg mb-6 flex justify-between items-center">
+        <div class="flex items-center gap-4">
+           <div class="inline-flex items-center justify-center w-10 h-10 rounded-full border-2 border-orange-400 text-orange-500 bg-orange-50 font-bold">
+             <span id="current-question-num">1</span>
+           </div>
+           <div>
+             <h3 class="font-bold text-gray-800 text-sm md:text-base">Question <span id="q-progress">1/60</span></h3>
+             <div class="text-xs text-gray-500 font-medium uppercase tracking-wide" id="question-category">General Scholastic Aptitude</div>
+           </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="hidden md:block text-right">
+            <div class="text-xs text-gray-500 font-medium">Time Remaining</div>
+            <div class="font-mono font-bold text-xl text-gray-800" id="timer">60:00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full bg-black/20 rounded-full h-2 mb-6 overflow-hidden">
+        <div id="progress-bar" class="progress-fill h-full bg-yellow-400 w-0"></div>
+      </div>
+
+      <!-- Question Area -->
+      <div class="flex-1 flex flex-col items-center justify-center max-w-4xl w-full mx-auto">
+        <div class="question-card bg-white rounded-3xl p-6 md:p-10 shadow-2xl w-full mb-6">
+          <p class="text-xl md:text-2xl font-medium text-gray-800 leading-relaxed mb-8 whitespace-pre-line" id="question-text">
+            Loading question...
+          </p>
+          
+          <div class="grid grid-cols-1 gap-4" id="options-container">
+            <!-- Options will be injected here -->
+          </div>
+        </div>
+
+        <div class="flex justify-between w-full">
+           <button id="prev-btn" class="px-6 py-3 rounded-xl font-semibold text-white bg-white/20 hover:bg-white/30 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+             Previous
+           </button>
+           <button id="next-btn" class="px-6 py-3 rounded-xl font-semibold text-white bg-yellow-500 hover:bg-yellow-600 transition-colors shadow-lg">
+             Next
+           </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="result-screen" class="min-h-full flex items-center justify-center p-6 hidden">
+      <div class="max-w-2xl w-full result-card">
+        <div class="bg-white/95 backdrop-blur-lg rounded-3xl p-8 md:p-12 shadow-2xl text-center">
+          <div class="inline-flex items-center justify-center w-24 h-24 rounded-full mb-6 bg-emerald-100 text-emerald-600">
+            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          </div>
+          <h2 class="text-4xl font-bold text-gray-800 mb-2">Examination Complete!</h2>
+          <p class="text-gray-600 mb-8">Here is your performance summary</p>
+
+          <div class="grid grid-cols-2 gap-4 mb-8">
+            <div class="bg-gray-50 rounded-2xl p-4">
+              <div class="text-sm text-gray-500 mb-1">Total Score</div>
+              <div class="text-3xl font-bold text-gray-800" id="score-display">0/0</div>
+            </div>
+            <div class="bg-gray-50 rounded-2xl p-4">
+              <div class="text-sm text-gray-500 mb-1">Percentage</div>
+              <div class="text-3xl font-bold text-emerald-600" id="percentage-display">0%</div>
+            </div>
+          </div>
+
+          <div id="result-interpretation" class="mb-6 p-4 bg-blue-50 rounded-xl text-left hidden">
+             <h3 class="font-bold text-blue-800 mb-2">Interpretation</h3>
+             <p id="interpretation-text" class="text-blue-700 text-sm"></p>
+          </div>
+
+          <div id="result-recommendations" class="mb-8 text-left hidden">
+             <h3 class="font-bold text-gray-800 mb-4">Top 3 Recommended Courses / Strands</h3>
+             <div id="recommendations-list" class="space-y-3"></div>
+          </div>
+
+          <!-- Graph Section -->
+          <div id="result-graph" class="mb-8 text-left hidden">
+             <h3 class="font-bold text-gray-800 mb-4">Aptitude Profile Graph</h3>
+             <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+                <div id="graph-container" class="space-y-4">
+                  <!-- Bars will be generated by JS -->
+                </div>
+                <!-- X-Axis Labels Reference -->
+                <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between text-xs text-gray-400">
+                  <span>0</span>
+                  <span>5</span>
+                  <span>10</span>
+                </div>
+             </div>
+          </div>
+
+          <button id="submit-results-btn" class="mb-4 px-8 py-4 rounded-xl font-bold text-white text-lg transition-all hover:scale-105 shadow-lg w-full bg-red-600 hover:bg-red-700 hidden">
+            Submit & View Full Analysis
+          </button>
+
+          <button id="result-action-btn" class="px-8 py-4 rounded-xl font-bold text-white text-lg transition-all hover:scale-105 shadow-lg w-full" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);">
+            Return to Dashboard
+          </button>
+
+          <button id="take-another-response-btn" class="mt-4 px-8 py-4 rounded-xl font-bold text-gray-600 text-lg border-2 border-gray-300 hover:bg-gray-100 transition-all w-full hidden">
+            Take another response
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
